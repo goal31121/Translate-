@@ -1,33 +1,30 @@
-# @makstashkevich/translate ![minzip package size](https://img.shields.io/bundlephobia/minzip/@makstashkevich/translate) [![Version](https://img.shields.io/npm/v/@makstashkevich/translate.svg?colorB=green)](https://www.npmjs.com/package/@makstashkevich/translate)
 
-Модуль Node.js для Next.js с локализацией и управлением состоянием Zustand.
+Node.js module for Next.js with localization and Zustand state management.
 
-- ✅ Простая локализация для React/Next.js приложений
-- ✅ Управление переводами с помощью Zustand
-- ✅ Поддержка вложенных ключей перевода
-- ✅ Замена аргументов в строках перевода
-- ✅ Хуки `useLocale` и `useTranslations`
-- ✅ Компонент `TranslateProvider` для инициализации
+- ✅ Simple localization for React/Next.js apps
+- ✅ Translation management with Zustand
+- ✅ Support for nested translation keys
+- ✅ Argument replacement in translation strings
+- ✅ `useLocale` and `useTranslations` hooks
+- ✅ `TranslateProvider` component for initialization
 
-## Установка
+## Installation
 
 ```bash
 $ npm install @makstashkevich/translate
-# или
+# or
 $ yarn add @makstashkevich/translate
 ```
 
-## Использование
+## Usage
 
-### Инициализация с `TranslateProvider`
+### Initialization with `TranslateProvider`
 
-Для использования плагина оберните ваше приложение в `TranslateProvider` и передайте ему `defaultLocale` (язык по умолчанию) и `translations` (объект с переводами).
+To use the plugin, wrap your application in `TranslateProvider` and pass it `defaultLocale` (default language) and `translations` (object with translations).
 
 ```jsx
-// app/layout.tsx или pages/_app.tsx
 import { TranslateProvider } from '@makstashkevich/translate'
 
-// Ваши переводы
 const translations = {
   en: {
     common: {
@@ -42,8 +39,6 @@ const translations = {
     }
   }
 }
-
-// Или импортируйте переводы из JSON-файлов:
 // import enLocale from '@/locales/en.json';
 // import ruLocale from '@/locales/ru.json';
 // const translations = {
@@ -64,9 +59,9 @@ export default function RootLayout({ children }) {
 }
 ```
 
-### Хук `useLocale`
+### `useLocale` Hook
 
-Используйте хук `useLocale` для получения текущего языка и функции `setLocale` для его изменения.
+Use the `useLocale` hook to get the current language and the `setLocale` function to change it.
 
 ```jsx
 import { useLocale, setLocale } from '@makstashkevich/translate'
@@ -80,23 +75,21 @@ const LanguageSwitcher = () => {
 
   return (
     <div>
-      Текущий язык: {locale}
+      Current language: {locale}
       <button onClick={() => handleChangeLanguage('en')}>English</button>
-      <button onClick={() => handleChangeLanguage('ru')}>Русский</button>
+      <button onClick={() => handleChangeLanguage('ru')}>Russian</button>
     </div>
   )
 }
 ```
 
-### Функция `translate` (или `t`)
-
-Используйте функцию `translate` (или ее псевдоним `t`) для получения переведенных строк. Поддерживаются вложенные ключи и замена аргументов.
+### `translate` function (or `t`)
 
 ```jsx
 import { translate, t } from '@makstashkevich/translate'
 
 const MyComponent = () => {
-  const userName = 'Мир'
+  const userName = 'World'
 
   return (
     <div>
@@ -107,9 +100,6 @@ const MyComponent = () => {
 }
 ```
 
-### Хук `useTranslations`
-
-Используйте хук `useTranslations` для получения всех загруженных переводов.
 
 ```jsx
 import { useTranslations } from '@makstashkevich/translate'
