@@ -34,8 +34,8 @@ const translations = {
   },
   ru: {
     common: {
-      hello: 'Привет, {name}!',
-      welcome: 'Добро пожаловать!'
+      hello: 'Hello, {name}!',
+      welcome: 'Welcome!'
     }
   }
 }
@@ -115,41 +115,41 @@ const DebugTranslations = () => {
 
 ### `TranslateProvider` Props
 
-- `children`: `React.ReactNode` - Дочерние элементы, которые будут иметь доступ к контексту локализации.
-- `defaultLocale`: `LocaleType` - Язык по умолчанию для приложения.
-- `translations`: `AllTranslations` - Объект, содержащий переводы для всех поддерживаемых языков.
+- `children`: `React.ReactNode` - Child elements that will have access to the localization context.
+- `defaultLocale`: `LocaleType` - Default language for the application.
+- `translations`: `AllTranslations` - Object containing translations for all supported languages.
 
-### Функции и Хуки
+### Functions and Hooks
 
-- `setLocale(locale: LocaleType)`: Устанавливает текущий язык.
-- `getLocale(): LocaleType`: Возвращает текущий язык.
-- `setDefaultLocale(defaultLocale: LocaleType)`: Устанавливает язык по умолчанию.
-- `getDefaultLocale(): LocaleType`: Возвращает язык по умолчанию.
-- `setTranslations(translations: AllTranslations)`: Устанавливает все переводы.
-- `translate(key: string, args?: Args): string`: Возвращает переведенную строку по ключу, с возможностью замены аргументов. Псевдоним: `t`.
-- `useLocale(): LocaleType`: Хук для получения текущего языка.
-- `useTranslations(): AllTranslations`: Хук для получения всех загруженных переводов.
+- `setLocale(locale: LocaleType)`: Sets the current language.
+- `getLocale(): LocaleType`: Returns the current language.
+- `setDefaultLocale(defaultLocale: LocaleType)`: Sets the default language.
+- `getDefaultLocale(): LocaleType`: Returns the default language.
+- `setTranslations(translations: AllTranslations)`: Sets all translations.
+- `translate(key: string, args?: Args): string`: Returns the translated string by key, with the ability to replace arguments. Alias: `t`.
+- `useLocale(): LocaleType`: Hook for getting the current language.
+- `useTranslations(): AllTranslations`: Hook for getting all loaded translations.
 
-### Типы
+### Types
 
-- `LocaleType = 'ru' | 'en' | string`: Тип для обозначения языка.
-- `Translations = Record<string, any>`: Объект переводов для конкретного языка.
-- `AllTranslations = Record<LocaleType, Translations>`: Объект, содержащий переводы для всех языков.
-- `Args = Record<string, string | number> | (string | number)[]`: Тип для аргументов, используемых в строках перевода.
+- `LocaleType = 'ru' | 'en' | string`: Type for denoting the language.
+- `Translations = Record<string, any>`: Translation object for a specific language.
+- `AllTranslations = Record<LocaleType, Translations>`: Object containing translations for all languages.
+- `Args = Record<string, string | number> | (string | number)[]`: Type for arguments used in translation strings.
 
-## Обсуждение
+## Discussion
 
-### Как это работает?
+### How does it work?
 
-Библиотека использует [Zustand](https://zustand-bear.github.io/zustand/) для управления состоянием локализации. `TranslateProvider` инициализирует это состояние, а хуки и функции предоставляют удобный интерфейс для взаимодействия с ним. Переводы хранятся в глобальном хранилище Zustand, что обеспечивает их доступность в любом месте приложения без необходимости пробрасывать пропсы.
+The library uses [Zustand](https://zustand-bear.github.io/zustand/) for localization state management. `TranslateProvider` initializes this state, and hooks and functions provide a convenient interface for interacting with it. Translations are stored in the global Zustand store, ensuring their availability anywhere in the application without the need to pass props.
 
 ## FAQ
 
 ---
 
-**Почему я получаю ошибку несоответствия сервера/клиента (hydration mismatch)?**
+**Why am I getting a server/client mismatch error (hydration mismatch)?**
 
-Поскольку состояние локализации управляется на стороне клиента с помощью Zustand, при использовании хуков `useLocale` или `useTranslations` на сервере (SSR/SSG) вы можете столкнуться с ошибками несоответствия гидратации. Чтобы избежать этого, убедитесь, что компоненты, использующие эти хуки, рендерятся только на клиенте, например, с помощью `useEffect` или `next/dynamic` с `ssr: false`.
+Since the localization state is managed on the client side using Zustand, when using the `useLocale` or `useTranslations` hooks on the server (SSR/SSG), you may encounter hydration mismatch errors. To avoid this, ensure that components using these hooks are rendered only on the client, for example, using `useEffect` or `next/dynamic` with `ssr: false`.
 
 ```jsx
 import { useState, useEffect } from 'react'
@@ -167,21 +167,21 @@ const ClientSideComponent = () => {
     return null
   }
 
-  return <p>Текущий язык на клиенте: {locale}</p>
+  return <p>Current language on client: {locale}</p>
 }
 ```
 
 ---
 
-**Могу ли я использовать этот пакет с Gatsby или CRA?**
+**Can I use this package with Gatsby or CRA?**
 
-Да, поскольку это стандартный React-компонент и хуки, его можно использовать в любом React-приложении, включая Gatsby и Create React App.
+Yes, since this is a standard React component and hooks, it can be used in any React application, including Gatsby and Create React App.
 
 ---
 
-**Как добавить новые языки?**
+**How to add new languages?**
 
-Просто добавьте новые языки в объект `translations`, который вы передаете в `TranslateProvider`. Тип `LocaleType` поддерживает `string`, поэтому вы можете использовать любой строковый идентификатор для вашего языка.
+Simply add new languages to the `translations` object that you pass to `TranslateProvider`. The `LocaleType` type supports `string`, so you can use any string identifier for your language.
 
 ```jsx
 const translations = {
@@ -193,7 +193,7 @@ const translations = {
   },
   fr: {
     /* ... */
-  } // Новый язык
+  } // New language
 }
 
 ;<TranslateProvider defaultLocale="en" translations={translations}>
@@ -203,21 +203,21 @@ const translations = {
 
 ---
 
-**Важное примечание для пользователей Next.js: React Compiler**
+**Important note for Next.js users: React Compiler**
 
-Ни в коем случае не включайте `reactCompiler` в вашем файле `next.config.js` (или `next.config.ts`), если вы используете эту библиотеку. Включение `reactCompiler` может помешать динамическому обновлению переводов на странице, что приведет к некорректному поведению локализации.
+Under no circumstances enable `reactCompiler` in your `next.config.js` (or `next.config.ts`) file if you are using this library. Enabling `reactCompiler` may interfere with dynamic translation updates on the page, leading to incorrect localization behavior.
 
-Пример некорректной конфигурации:
+Example of incorrect configuration:
 
 ```typescript
 // examples/example/next.config.ts
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  reactCompiler: false // Эту строку НЕЛЬЗЯ устанавливать в true
+  reactCompiler: false // This line MUST NOT be set to true
 }
 
 export default nextConfig
 ```
 
-Убедитесь, что `reactCompiler` либо отсутствует, либо явно установлен в `false` в вашем конфигурационном файле Next.js.
+Make sure that `reactCompiler` is either absent or explicitly set to `false` in your Next.js configuration file.

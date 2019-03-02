@@ -6,7 +6,7 @@ import { useLocale, setLocale, translate, t } from '@makstashkevich/translate'
 
 export default function HomeContent() {
   const locale = useLocale()
-  const [userName, setUserName] = useState('Мир')
+  const [userName, setUserName] = useState('World')
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center py-2">
@@ -29,10 +29,10 @@ export default function HomeContent() {
           onClick={() => setLocale('ru')}
           className="rounded bg-green-500 px-4 py-2 text-white hover:bg-green-700"
         >
-          Русский
+          Russian
         </button>
         <button
-          onClick={() => setUserName(userName === 'Мир' ? 'Планета' : 'Мир')}
+          onClick={() => setUserName(userName === 'World' ? 'Planet' : 'World')}
           className="rounded bg-purple-500 px-4 py-2 text-white hover:bg-purple-700"
         >
           Change Name

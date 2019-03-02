@@ -2,6 +2,6 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
-    environment: 'jsdom' // <-- важная строчка
+    environment: 'jsdom' // <-- important line
   }
 })

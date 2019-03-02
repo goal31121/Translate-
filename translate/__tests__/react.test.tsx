@@ -19,9 +19,9 @@ describe('TranslateProvider', () => {
   const TestComponent = () => <div data-testid="greeting">{translate('greeting')}</div>
 
   beforeEach(() => {
-    // очищаем предыдущий рендер
+    // clean up previous render
     cleanup()
-    // сброс состояния перед каждым тестом
+    // reset state before each test
     setDefaultLocale('')
     setLocale('')
     setTranslations({})
@@ -34,18 +34,18 @@ describe('TranslateProvider', () => {
       </TranslateProvider>
     )
 
-    // Проверяем состояние сразу
+    // Check state immediately
     expect(getDefaultLocale()).toBe('en')
     expect(getLocale()).toBe('en')
 
-    // Проверяем перевод
+    // Check translation
     expect(screen.getByTestId('greeting').textContent).toBe('Hello from provider')
   })
 
   it('does not reinitialize if props are the same', async () => {
     const initialTranslations = { en: { test: 'Initial' } }
 
-    // имитация пользовательского изменения
+    // simulate user change
     setDefaultLocale('en')
     setTranslations(initialTranslations)
     setLocale('fr')
@@ -62,7 +62,7 @@ describe('TranslateProvider', () => {
       </TranslateProvider>
     )
 
-    // Locale должен остаться 'fr'
+    // Locale should remain 'fr'
     expect(getLocale()).toBe('fr')
   })
 })

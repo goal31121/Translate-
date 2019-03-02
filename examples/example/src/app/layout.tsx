@@ -31,12 +31,12 @@ const translations = {
   },
   ru: {
     common: {
-      hello: 'Привет, {name}!',
-      welcome: 'Добро пожаловать!',
-      greeting: 'Доброе утро!'
+      hello: 'Hello, {name}!',
+      welcome: 'Welcome!',
+      greeting: 'Good morning!'
     },
     page: {
-      title: 'Домашняя страница'
+      title: 'Home Page'
     }
   }
 }
